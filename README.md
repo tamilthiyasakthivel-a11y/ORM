@@ -1,13 +1,8 @@
 # Ex02 Django ORM Web Application
-## Date: 
+## Date:04/12/2026
 
 ## AIM
 To develop a Django application to manage an online food delivery platform like Zomato/Swiggy using Object Relational Mapping (ORM).
-
-
-
-## ENTITY RELATIONSHIP DIAGRAM
-
 
 
 ## DESIGN STEPS
@@ -26,11 +21,38 @@ Execute Django admin and create details for 10 books
 
 ## PROGRAM
 
+```
+
+admin.py
+
+from django.contrib import admin
+from .models import Zomato,ZomatoAdmin
+admin.site.register(Zomato,ZomatoAdmin)
+
+
+models.py
+
+from django.db import models
+from django.contrib import admin
+class Zomato(models.Model):
+    Customer_ID=models.IntegerField()
+    Customer_Name=models.CharField(max_length=100)
+    Food_name=models.CharField(max_length=100)
+    Quantity=models.IntegerField()
+    Price=models.IntegerField()
+    Date=models.DateField()
+    Rating=models.FloatField()
+
+class ZomatoAdmin(admin.ModelAdmin):
+    list_display=('Customer_ID','Customer_Name','Food_name','Quantity','Price','Date','Rating')
+
+
+```
 
 
 ## OUTPUT
+![alt text](<Screenshot (8).png>)
 
-Include the screenshot of your admin page.
 
 
 ## RESULT
